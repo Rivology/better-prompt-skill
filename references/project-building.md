@@ -58,8 +58,9 @@ That's the whole prompt for a small project: no feature file, progress file or p
 
 ## Tools worth naming in the prompt (only when they help)
 
-- **Plan mode** (Shift+Tab): Claude proposes a plan and edits nothing until approved. Good for changes to
-  an existing codebase.
+- **Plan mode** (Shift+Tab): Claude researches and proposes a plan; its file edits wait for approval, but a shell
+  command it runs while planning can still change files, so a prompt that must change nothing says so. Good for
+  changes to an existing codebase.
 - **/goal <condition>**: Claude keeps working until a separate model confirms the condition holds.
 - **/verify**, browser screenshots: check the running app, not just tests.
 - **/code-review** or a review subagent: a fresh reviewer that didn't write the code.

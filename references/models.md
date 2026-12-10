@@ -46,6 +46,9 @@ model's section says otherwise.
 - **Subagents:** no count and no standing instruction to delegate. If the work has independent parts, name them and
   say a subagent is worth its cost only for a part that shares no files with the others. Where review matters, ask
   for one reviewer that hasn't seen the code.
+- **A memory or notes folder** (an agent that learns across sessions): say what it is for, not rules for what to
+  write in it. Anthropic measured that a fixed rule ("record only failures") lost much of memory's gain on Opus 5
+  and Opus 4.7, while just saying the folder exists was enough ("The components of agent memory", 2026-11-06).
 - **Whose code it is:** say it in plain words. The user's code, to be changed as little as possible: "This is my
   code: change only what this task needs, and tell me about other problems you notice instead of fixing them."
   A build that is Claude's to shape: use the Fable 5.2 ownership sentence below. Never write both.
@@ -131,8 +134,10 @@ model's section says otherwise.
 
 ## 5. Claude Sonnet 5.5
 
-- **Effort:** medium for well-specified agentic work, high for harder or longer work and for knowledge work. For the
-  hardest long runs, tell the user an Opus or Fable model is the better choice.
+- **Effort:** medium for well-specified agentic work, high for harder or longer work and for knowledge work. Claude Code's model page (2026-12) says Sonnet "suits lighter,
+  well-scoped tasks" and calls Opus "the recommended starting point for most coding and other complex,
+  multi-step work", so for a multi-step coding run or the hardest long runs, tell the user Opus 5.5 or Fable 5.2
+  is the better choice.
 - **Stopping early and doing extra:** at low and medium it checks in before the work is done; at every level it adds
   tests, docs and files nobody asked for; at xhigh and max it starts its own review rounds. The finishing paragraph
   in section 2 covers all three. Anthropic measured about a third lower cost at max with the "stop and report" part.

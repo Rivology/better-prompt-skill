@@ -32,6 +32,8 @@ Where each line comes from:
 - **[W]** Simon Willison: sparqlite (2026-10-16), a 12-hour run judged by 636 of 639 W3C tests; Battle Drones
   (2026-10-20), 1,200 simulated matches cut undecided games from 14% to 0.9%. **[MIG]** Anthropic, "Migrating our
   Messages API to Rust" (2026-11-25): about 98% of tests passed while about a quarter of production inputs matched.
+  **[JS]** Jarred Sumner (Anthropic, Bun), AI Engineer talk, 2026-11-24: tests that predate the project, and a
+  check "that the tests actually catch things" (17:53); his practice, no number.
 - **[O55]** our benchmark builds on Opus 5.5, 2026-11-03. **[practice]** common practice; nobody tested it here.
   **[skill]** a rule the skill already has in `SKILL.md` or `project-building.md`.
 
@@ -90,7 +92,8 @@ A project that never leaves the user's machine gets nothing from stage 3 [skill]
    (Notion, Linear) only if the user already works in one [V shows Notion; a file is our choice]. Where a judge
    exists outside Claude's own work, the checks use it: the old system for a rewrite (the same inputs through
    both, outputs compared), a public test suite or standard, many simulated runs, a real measurement. Tests
-   Claude writes for its own code share its blind spots [W, MIG].
+   Claude writes for its own code share its blind spots [W, MIG], and a check counts only once it has been seen to
+   fail on a deliberately broken version [JS].
 6. **The risks of this kind of project**, each with how Claude proves it doesn't happen: `project-building.md`
    item 5, plus the release risks in stage 3 [skill].
 7. **Standing rules go in `CLAUDE.md`**, for a project of several sessions: the command that runs it, the command
