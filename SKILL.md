@@ -68,7 +68,7 @@ Use only the items that help *this* task:
 1. **Goal and why**, in a sentence or two.
 2. **Specifics Claude can't find:** files, the error or symptom, links, examples, data.
 3. **Scope:** "be ambitious: …" listing the extras wanted, or "keep it minimal: …".
-4. **Preferences and constraints**, stated positively, with the reason.
+4. **Preferences and constraints**, stated positively, with the reason and when each applies.
 5. **Output:** format, length, where to save it, what to report back. After a long run, the report is for someone
    who hasn't seen the work.
 6. **Process steps** only where order matters (e.g. "reproduce with a failing test first, then fix").

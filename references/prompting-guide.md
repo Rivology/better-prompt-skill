@@ -32,7 +32,8 @@ to do and when they're finished? If not, Claude won't either.
    say "only change what's needed; no new libraries; don't refactor surrounding code".
 5. **Preferences between reasonable options.** If you care which approach, library, or pattern, say so
    ("follow the pattern in HotDogWidget.php").
-6. **Constraints, stated positively, with reasons.** Say what to do rather than what not to do.
+6. **Constraints, stated positively, with reasons and when they apply.** Say what to do rather than what not to
+   do, and scope a rule to the case it is for ("in files under src/api/", not "always").
 7. **Output format.** Exactly what you want back: file, table, prose, length, where to save it.
 8. **Process, only when it matters.** For larger work: explore → plan → implement → verify.
    For bugs: reproduce with a failing test first, then fix.
@@ -81,6 +82,9 @@ citations, and say how recent the information must be.
   done instead.
 - "don't be lazy, keep going until done" on an ordinary task → causes over-work; give a check to pass instead.
   Long and unattended runs are the exception: see the next section.
+- "double-check your work", "re-verify before you answer" → current models check their own work, and a re-check that
+  names no check only adds cost (Anthropic measured about 23% more cost and no gain, 2026-12-08). Name the real check
+  once, in "Done when".
 - Describing your whole file layout → Claude reads the repo itself; only write what isn't in there.
 
 ## Long and agentic work (only for a long run; a short task needs none of this)
@@ -117,4 +121,5 @@ one better prompt that folds in what you learned, instead of a third correction.
 ## Beyond single prompts
 
 If you've typed the same instructions twice, make it a skill (a folder with SKILL.md) or put the
-fact in CLAUDE.md. Keep CLAUDE.md short: commands to run, conventions, gotchas.
+fact in CLAUDE.md. Keep CLAUDE.md short: commands to run, conventions, gotchas. A rule that a test, linter or
+hook can check belongs there instead of in CLAUDE.md: code enforces it every time.
