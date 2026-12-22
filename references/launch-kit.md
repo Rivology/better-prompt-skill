@@ -84,4 +84,4 @@ read `models.md` and take those three from the target model's section.
 - In Claude Code the user can also type the finish line as `/goal <condition>` in the new session, so a separate
   model checks it after every turn. Give that line here, in the note; inside the prompt's text it would do nothing.
 - This note replaces the usual "Want me to run this prompt now?" line: a launch-kit prompt should not be run inside
-  the current session.
+  the current session. The follow-up (`visual-design.md`) comes after it, for when the user has seen the result.

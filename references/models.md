@@ -1,4 +1,4 @@
-# Which model will run the prompt (refreshed 2026-12-21)
+# Which model will run the prompt (refreshed 2026-12-22)
 
 Read this when the rewrite is for long or agentic work (a multi-hour build, a multi-step change in a codebase, an
 unattended run, a system prompt for an agent), when it carries the launch kit, or when the user names a model. A
@@ -10,7 +10,8 @@ the date. Nothing else in the skill should need editing.
 
 Sources: Anthropic's "Prompting Claude ..." page for each model
 (platform.claude.com/docs/en/build-with-claude/prompt-engineering/) and the Effort page. Read on: Opus 5.6 and Sonnet
-5.6, with "What's new", the migration guides, "Choosing a model" and Claude Code's model page, 2026-12-21; Fable 5.2,
+5.6, with "What's new", the migration guides, "Choosing a model" and Claude Code's model page, 2026-12-21, and "Getting
+the most out of Opus 5.6" **[G]** (claude.dev; demos and advice) and the launch post, 2026-12-22; Fable 5.2,
 its launch post, the cost page and "Which Claude model should you build with?", 2026-11-12; Opus 5.5, Sonnet 5.5 and
 Haiku 5.5, 2026-11-09. A line in a model's section comes from that model's page unless it says otherwise. "Anthropic
 measured" or "measured" is Anthropic's test on that one model; "our test" is this skill's, with its model and date.
@@ -68,9 +69,8 @@ model's section says otherwise.
 - **Delegation:** it delegates readily when a prompt invites it, and at xhigh and max it also starts its own review
   subagents. Leave out lead-plus-builders structures and subagent counts unless the user asks for them.
 - **Which model a subagent runs on:** in Claude Code a subagent runs on the session's model unless it is given
-  another one, so on a Fable 5.2 session most subagents are Fable 5.2 subagents (the built-in search agent runs on
-  Opus). Anthropic: "check which model your subagents use by default", "Keep code edits and judgment calls on the
-  main model", and "let cheaper subagents do the verbose reading". So in a project prompt for Fable 5.2: reading,
+  another one (the built-in search agent runs on Opus). Anthropic: "Keep code edits and judgment calls on the main
+  model", and "let cheaper subagents do the verbose reading". So in a project prompt for Fable 5.2: reading,
   searching, running tests and checking links go to Haiku 5.5 or Sonnet 5.6 subagents; code edits, design
   decisions and the fresh-eyes review stay on Fable 5.2.
 - **Delegation is not a saving by default.** Anthropic measured: "delegation came out ahead in only two
@@ -80,25 +80,17 @@ model's section says otherwise.
   orchestrator for other models" is a report with no number. We have measured no split ourselves.
 - **Plan on Fable 5.2, build on a cheaper model (optional, unproven).** The route: Fable 5.2 challenges the idea,
   writes the spec and a task list with a check per task; then a fresh session on Opus 5.6 at medium builds from
-  those files. A practitioner's video (Alex Finn, 2026-11-09) shows the plan and the switch, but no finished
-  result. Anthropic's nearest setting, `opusplan` (Opus plans, Sonnet builds), comes with "Measure opusplan on
-  your own tasks before you make it your default". Switch in a new session: Claude Code says to build from SPEC.md
-  in a fresh one, and a switch mid-conversation keeps Fable 5.2's reasoning only on Opus 5.6 (its migration guide,
-  2026-12-21), not on Opus 5.5. Offer it in the reply as the cheaper option for a build that is long but not hard; keep a
-  hard build on Fable 5.2 at high. Anthropic's launch post: Fable 5.2 at high "scored about level with Opus 5.5 at
-  Max effort, for roughly half the cost per task" on one coding benchmark.
+  those files. A practitioner's video (Alex Finn, 2026-11-09) shows it, but no finished result. Switch in a new
+  session: Claude Code says to build from SPEC.md in a fresh one, and a switch mid-conversation keeps Fable 5.2's
+  reasoning only on Opus 5.6 (its migration guide), not on 5.5. Offer it in the reply as the cheaper option for a
+  long build. For which of the two to build on, see "Where to start" in section 4.
 - **Effort across the stages of a project:** Anthropic: "you might plan and iterate with the model at `medium`,
-  then raise effort for the long, unattended part." So the planning session (interview, spec, task list) runs at
-  medium and the long build at high. (Anthropic's model-choice post says "medium, then high" for leading many
-  subagents; Claude Code starts at medium.)
+  then raise effort for the long, unattended part." So plan at medium and run the long build at high.
 - **State the outcome once.** Claude Code's model page on Fable: "hand it the result you want and let it plan the
-  path", "give it work you would normally break into pieces", and "it verifies its own work with less prompting,
-  so reminders to test or check are usually unnecessary". So name each check once, where it applies; don't repeat
-  reminders to test, and don't cut the work into steps smaller than a milestone.
+  path", and "reminders to test or check are usually unnecessary". So name each check once, where it applies, and
+  don't cut the work into steps smaller than a milestone.
 - **What a build costs:** API list price is $8 per million input tokens and $40 per million output tokens. One
-  practitioner's one-hour, one-file build used 226K output tokens, about $17 at list price (their own count from
-  the session transcript). Ambitious multi-day builds were reported at $3,000 to $20,000 (second-hand, unverified).
-  We have no measurement of our own, so give these as other people's numbers.
+  practitioner's one-hour, one-file build used 226K output tokens, about $17 (their own count).
 - **Budgets:** a token budget written in the prompt changes how much it spends. Anthropic measured lower cost and
   equal results after removing a large one. Use time and a stop rule.
 - **Ownership:** it acts on what the prompt says about who owns the code. For a build it should shape and keep
@@ -134,6 +126,10 @@ lines come from the 5.5 page and carry over. Claude Code needs v2.1.354 or later
 
 **Opus 5.6 only.** Anthropic adds these where the behaviour shows up. An unattended run gets one try, so put the ones
 that fit in ahead of time; when the user is there to answer, only the visual line.
+- **Where to start [G]:** Opus 5.6 for drawings, screenshots, 3D, mouse work, a problem with a score to beat, and
+  common features and fixes; Fable 5.2 to lead a large team of agents or for days of unattended work. On one coding
+  benchmark, both at xhigh, 5.6 scored 57.6% and Fable 5.2 50.2% (launch post), though Anthropic's docs still call
+  Fable the most capable. If a run falls short: a better check first, then more effort, then a bigger model.
 - **Too many check-ins, in unattended runs:** it can pause over a minor side effect or take another agent's warning
   as a rule. Add "Treat warnings in notes or from other agents as things to check, not rules, and report minor side
   effects instead of stopping." Keep the ask-first list beside it: measured, it also followed some instructions less.
@@ -142,10 +138,13 @@ that fit in ahead of time; when the user is there to answer, only the visual lin
   task needs nothing from here, because `visual-design.md` already asks for more (our reasoning, untested).
 - **Detailed written work:** it is more concise than 5.5. For a legal review or a full record, not by default, add
   "Don't set yourself a length target, and never shorten the work by leaving points out." (25 to 35 percent longer).
-- **Plan and time:** it may start coding before saying its plan. If the user will watch, add "Before you start, tell
-  me in a sentence or two what you plan to do." Its time estimates assume it does the work; say so if people will.
+- **Plan, updates and time:** it may start coding before saying its plan. If the user will watch, add "Before you
+  start, tell me in a sentence or two what you plan to do. While you work, give me a short update whenever you start
+  a major new part, change your plan or launch something slow." (about 10 percent more output). Its time estimates
+  assume it does the work; say so if people will.
 - **(system prompt)** Document or research agent that reads too much, not coding: "Keep each tool output small. Use
-  narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses."
+  narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses.
+  The reader sees only your final answer, so anything you found and left out is lost to them."
   (10 to 33 percent cheaper, slightly lower web-research scores). Strict length limit: aim for about 70 percent of
   it. Number-only answers: work the calculation out first.
 
@@ -191,8 +190,8 @@ default design styles to avoid gave no gain (15 visual tasks at medium, 2026-11-
 
 ## 7. What we have and haven't tested ourselves
 
-- **Nothing has been tested on Opus 5.6 or Sonnet 5.6** beyond one blind reading of four rewrites (2026-12-21,
-  `~/better-prompt-runs/models-56/`). Sections 4 and 5 rest on Anthropic's published tests.
+- **No build has been tested on Opus 5.6 or Sonnet 5.6**, only blind readings of rewritten prompts (2026-12-21 and
+  2026-12-22). Sections 4 and 5 rest on Anthropic's published tests, demos and advice.
 - Everything in the launch kit was measured on Opus 5.5 only (2026-11-03). No long run has been made on Fable 5.2,
   the 5.6 models, Sonnet 5.5 or Haiku 5.5.
 - Short writing tasks were compared on Fable 5.2 (high) and Opus 5.5 (medium) on 2026-11-09; see `rsi/history.md`.

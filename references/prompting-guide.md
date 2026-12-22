@@ -1,4 +1,4 @@
-# Prompting Claude well (distilled; last refreshed 2026-11-09)
+# Prompting Claude well (distilled; last refreshed 2026-12-22)
 
 Sources: Anthropic's "Best practices for Claude Code" (code.claude.com/docs/en/best-practices),
 Anthropic's "Prompting best practices" for current models
@@ -44,6 +44,7 @@ to do and when they're finished? If not, Claude won't either.
 |---|---|
 | fix the login bug | users report login fails after the session times out. look at token refresh in src/auth/, write a failing test that reproduces it, then fix it |
 | add a calendar widget | follow the pattern in HotDogWidget.php and build a calendar widget that lets you pick a month and page between years. no new libraries |
+| change it to match this markup | here's the marked-up screenshot. whatever isn't marked stays exactly as it is, and everything that worked before still has to work. use any written wording exactly, and apply a mark on something that repeats everywhere it appears. save the current version first (a commit or a copy) so I can compare, make the change in the real one, and list each mark with what you did |
 | create an analytics dashboard | create an analytics dashboard. include as many relevant features and interactions as possible; go beyond the basics to a fully-featured implementation |
 
 ## When you don't know what you want yet

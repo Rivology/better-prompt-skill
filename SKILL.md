@@ -84,7 +84,9 @@ tasks get headings or XML tags. Long pasted material goes first, the request las
 
 ## 4. Reply
 
-1. **Improved prompt** in one fenced `text` block, ready to copy.
+1. **Improved prompt** in one fenced `text` block, ready to copy. When the work is meant to impress and people will
+   look at it, also give the **follow-up to send after the first version**, in its own block at the end of the reply
+   (`references/visual-design.md`, "The follow-up").
 2. **What changed:** 3–6 short bullets, each naming the technique and why it helps here.
 3. **Fill in / assumptions** (only if any): the placeholders and the defaults you chose.
 4. One line: "Want me to run this prompt now?"
