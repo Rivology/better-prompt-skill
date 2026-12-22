@@ -5,7 +5,7 @@ work and it will run in Claude Code. The best public builds didn't come from cle
 - the right source material or technique;
 - fresh-eyes review against references, round after round;
 - hours of resumable work;
-- on Opus 5.5, a lead agent with parallel builders.
+- on Opus 5.5, where we measured it, a lead agent with parallel builders.
 
 So the rewrite hands over a whole launch kit: the prompt carries all of it, and the reply adds a short note on how to
 launch it. On claude.ai, keep sections 1, 2 and 5, with review done by Claude itself between passes, and drop the rest.
@@ -39,17 +39,19 @@ read `models.md` and take those three from the target model's section.
 4. **A work split, sized to the model** (`models.md`).
    - Name the parts that are independent (research and data, a rendering technique, content, audio, tests) and the
      files each one owns.
-   - Opus 5.5: a lead agent owns the spec, the integration and the final call, and subagents take the independent
-     parts, each with a contract (inputs, outputs, file paths and a done-check).
+   - Opus 5.6 or 5.5: a lead agent owns the spec, the integration and the final call, and subagents take the independent
+     parts, each with a contract (inputs, outputs, file paths and a done-check). Measured on 5.5; Anthropic says 5.5
+     prompts carry over to 5.6.
    - Fable 5.2, or model unknown: don't prescribe a lead or a number of subagents. Say that a subagent is worth its
      cost only for a part that shares no files with the others.
    - The build is Claude's to shape, so include the ownership sentence from `models.md` and ask for a list of
      everything changed at the end.
 5. **Review rounds.**
    - After each build round, a reviewer that hasn't seen the code looks only at renders. It compares them with the
-     references at the same size, and names the three biggest visible differences in order.
-   - The lead fixes the biggest difference first.
-   - Stop when a round finds no clear difference at the viewing distance that matters, or when the budget runs out.
+     references at the same size, and names in order the three places where a reference is clearly better. A
+     difference the user asked for ("nicer than X", its own character) is not a fault.
+   - The lead fixes the biggest one first.
+   - Stop when a round finds none at the viewing distance that matters, or when the time or the rounds run out.
 6. **A time limit and a stop rule.** The limit is the user's call: use their words if they gave one, otherwise
    ask for it with the other questions ("finish by when, or how many hours at most?"). If you can't ask, write
    "(assumed: up to 4 hours; change if not)". At the limit the run stops with a working build. Spend early rounds
@@ -74,7 +76,9 @@ read `models.md` and take those three from the target model's section.
   tokens over about 4 hours. For a cheaper run, say *single build*: one session without the work split (about 1.5M
   tokens and 2 hours at max in that test, scoring about a point lower)." On Fable 5.2: "Start it at
   high effort, where Anthropic says most of the gain already is. Nobody has measured this kit on Fable 5.2 yet, so I
-  can't give a cost; the Opus 5.5 runs are the only reference." Then a pointer to `PROGRESS.md`.
+  can't give a cost; the Opus 5.5 runs are the only reference." On Opus 5.6: "Start it at medium, Anthropic's
+  starting point. Our numbers are from Opus 5.5 at max, and effort levels don't compare between the two, so I can't
+  give a cost." Then a pointer to `PROGRESS.md`.
 - Launch the session at the effort level you named. If you can't set it for the new session, ask the user to set it
   before it starts.
 - In Claude Code the user can also type the finish line as `/goal <condition>` in the new session, so a separate
